@@ -178,3 +178,168 @@ body.asri-mode-dark .b3-typography {
     max-width: 14ch;
   }
 }
+
+/* Asri plain HTML export compatibility */
+body {
+  --asri-export-bg: #f6f0e7;
+  --asri-export-paper: rgba(255, 252, 246, 0.92);
+  --asri-export-ink: #26343b;
+  --asri-export-muted: rgba(38, 52, 59, 0.64);
+  --asri-export-accent: #b7664a;
+  --asri-export-accent-soft: rgba(183, 102, 74, 0.13);
+  --asri-export-line: rgba(92, 66, 51, 0.14);
+  background:
+    radial-gradient(circle at 16% 0, rgba(183, 102, 74, 0.08), transparent 26rem),
+    linear-gradient(180deg, #fbf7ef 0, var(--asri-export-bg) 38rem, #fffdf8 100%);
+}
+
+body > .b3-typography,
+body > .protyle-wysiwyg,
+body > #preview,
+body > #content,
+body > main,
+body > article,
+body > div:not([class]) {
+  box-sizing: border-box;
+  max-width: 980px !important;
+  margin: clamp(18px, 3.8vw, 46px) auto !important;
+  padding: clamp(18px, 4vw, 44px) !important;
+  color: var(--asri-export-ink);
+  background: var(--asri-export-paper);
+  border: 1px solid var(--asri-export-line);
+  border-radius: 20px;
+  box-shadow: 0 24px 86px rgba(76, 48, 33, 0.13);
+}
+
+body > .b3-typography > :first-child:has(img),
+body > .protyle-wysiwyg > :first-child:has(img),
+body > #preview > :first-child:has(img),
+body > #content > :first-child:has(img),
+body > main > :first-child:has(img),
+body > article > :first-child:has(img),
+body > div:not([class]) > :first-child:has(img) {
+  position: relative;
+  max-width: min(100%, 860px) !important;
+  height: clamp(150px, 22vw, 260px) !important;
+  min-height: 150px !important;
+  max-height: 260px !important;
+  margin: 0 auto clamp(26px, 4vw, 42px) !important;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--asri-export-accent-soft);
+  box-shadow:
+    0 18px 54px rgba(76, 48, 33, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+  isolation: isolate;
+}
+
+body > .b3-typography > :first-child:has(img)::after,
+body > .protyle-wysiwyg > :first-child:has(img)::after,
+body > #preview > :first-child:has(img)::after,
+body > #content > :first-child:has(img)::after,
+body > main > :first-child:has(img)::after,
+body > article > :first-child:has(img)::after,
+body > div:not([class]) > :first-child:has(img)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 46%, rgba(73, 45, 30, 0.2)),
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.28), transparent 34%);
+  pointer-events: none;
+}
+
+body > .b3-typography > :first-child:has(img) img,
+body > .protyle-wysiwyg > :first-child:has(img) img,
+body > #preview > :first-child:has(img) img,
+body > #content > :first-child:has(img) img,
+body > main > :first-child:has(img) img,
+body > article > :first-child:has(img) img,
+body > div:not([class]) > :first-child:has(img) img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.96) contrast(1.04);
+  border-radius: inherit !important;
+  box-shadow: none !important;
+}
+
+body > .b3-typography h1:first-of-type,
+body > .protyle-wysiwyg h1:first-of-type,
+body > #preview h1:first-of-type,
+body > #content h1:first-of-type,
+body > main h1:first-of-type,
+body > article h1:first-of-type,
+body > div:not([class]) h1:first-of-type {
+  max-width: 14ch;
+  margin: 0 auto clamp(22px, 3vw, 34px) !important;
+  color: var(--asri-export-ink) !important;
+  font-size: clamp(2.35rem, 6.4vw, 4.7rem) !important;
+  font-weight: 780 !important;
+  line-height: 1.05 !important;
+  text-align: center;
+  text-wrap: balance;
+}
+
+body > .b3-typography h2:first-of-type,
+body > .protyle-wysiwyg h2:first-of-type,
+body > #preview h2:first-of-type,
+body > #content h2:first-of-type,
+body > main h2:first-of-type,
+body > article h2:first-of-type,
+body > div:not([class]) h2:first-of-type {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto clamp(18px, 3vw, 30px) !important;
+  padding: 0.18em 0.72em;
+  color: var(--asri-export-accent) !important;
+  background: var(--asri-export-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--asri-export-accent) 22%, transparent);
+  border-radius: 999px;
+  font-size: clamp(0.92rem, 2vw, 1.08rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  text-align: center;
+}
+
+body > .b3-typography > *:not(:first-child),
+body > .protyle-wysiwyg > *:not(:first-child),
+body > #preview > *:not(:first-child),
+body > #content > *:not(:first-child),
+body > main > *:not(:first-child),
+body > article > *:not(:first-child),
+body > div:not([class]) > *:not(:first-child) {
+  max-width: 68ch;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+@media (max-width: 720px) {
+  body > .b3-typography,
+  body > .protyle-wysiwyg,
+  body > #preview,
+  body > #content,
+  body > main,
+  body > article,
+  body > div:not([class]) {
+    margin: 0 !important;
+    padding: 16px !important;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  body > .b3-typography > :first-child:has(img),
+  body > .protyle-wysiwyg > :first-child:has(img),
+  body > #preview > :first-child:has(img),
+  body > #content > :first-child:has(img),
+  body > main > :first-child:has(img),
+  body > article > :first-child:has(img),
+  body > div:not([class]) > :first-child:has(img) {
+    height: 180px !important;
+    border-radius: 14px;
+  }
+}
