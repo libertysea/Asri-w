@@ -1021,3 +1021,106 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr > :not(.p:first-child):not(.h1):no
     margin-bottom: 28px !important;
   }
 }
+
+/* Asri export final override: centered title and compact cover */
+body {
+  --asri-export-cover-height: clamp(260px, 34vw, 420px);
+  --asri-export-card-width: min(1160px, calc(100vw - 56px));
+}
+
+body > #preview.protyle-wysiwyg,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr {
+  max-width: var(--asri-export-card-width) !important;
+  width: var(--asri-export-card-width) !important;
+  margin: 18px auto 56px !important;
+  padding: 0 clamp(28px, 5vw, 72px) 84px !important;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 86% 4%, rgba(35, 140, 140, 0.12), transparent 22rem),
+    radial-gradient(circle at 18% 10rem, rgba(225, 138, 54, 0.1), transparent 22rem),
+    linear-gradient(180deg, #fffdf8 0, #fffdf8 23rem, #fbfcfa 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.86) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 28px 90px rgba(35, 51, 58, 0.13) !important;
+}
+
+body > #preview.protyle-wysiwyg::after,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr::after {
+  content: none !important;
+}
+
+body > #preview.protyle-wysiwyg > .p:first-child:has(img),
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .p:first-child:has(img),
+body > #preview.protyle-wysiwyg > div.p:first-child:has(span.img img),
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > div.p:first-child:has(span.img img) {
+  width: calc(100% + clamp(56px, 10vw, 144px)) !important;
+  max-width: none !important;
+  height: var(--asri-export-cover-height) !important;
+  min-height: 260px !important;
+  max-height: 420px !important;
+  margin: 0 calc(clamp(28px, 5vw, 72px) * -1) clamp(32px, 4vw, 52px) !important;
+  border-radius: 22px 22px 0 0 !important;
+}
+
+body > #preview.protyle-wysiwyg > .h1,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h1,
+body > #preview.protyle-wysiwyg > div.h1[data-type="NodeHeading"],
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > div.h1[data-type="NodeHeading"],
+body > #preview.protyle-wysiwyg > [data-subtype="h1"],
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > [data-subtype="h1"] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto clamp(28px, 4vw, 44px) !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+
+body > #preview.protyle-wysiwyg > .h1 > div[contenteditable],
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h1 > div[contenteditable],
+body > #preview.protyle-wysiwyg > div.h1[data-type="NodeHeading"] > div[contenteditable],
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > div.h1[data-type="NodeHeading"] > div[contenteditable],
+body > #preview.protyle-wysiwyg > [data-subtype="h1"] > div[contenteditable],
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > [data-subtype="h1"] > div[contenteditable] {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+
+body > #preview.protyle-wysiwyg > .h2,
+body > #preview.protyle-wysiwyg > .h3,
+body > #preview.protyle-wysiwyg > .h4,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h2,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h3,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h4 {
+  width: 100% !important;
+  max-width: 920px !important;
+  text-align: left !important;
+}
+
+@media (max-width: 860px) {
+  body {
+    --asri-export-cover-height: 220px;
+    --asri-export-card-width: 100vw;
+  }
+
+  body > #preview.protyle-wysiwyg,
+  body > .protyle-wysiwyg.protyle-wysiwyg--attr {
+    margin: 0 !important;
+    padding: 0 18px 56px !important;
+    border-radius: 0 !important;
+  }
+
+  body > #preview.protyle-wysiwyg > .p:first-child:has(img),
+  body > .protyle-wysiwyg.protyle-wysiwyg--attr > .p:first-child:has(img) {
+    width: calc(100% + 36px) !important;
+    height: var(--asri-export-cover-height) !important;
+    min-height: var(--asri-export-cover-height) !important;
+    max-height: var(--asri-export-cover-height) !important;
+    margin: 0 -18px 28px !important;
+    border-radius: 0 !important;
+  }
+}
