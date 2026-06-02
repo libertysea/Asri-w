@@ -1128,10 +1128,15 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h4 {
 
 /* Asri export final card split: cover outside article card */
 body {
-  --asri-export-cover-height: clamp(360px, 38vw, 520px);
-  --asri-export-cover-gap: clamp(44px, 5vw, 72px);
-  --asri-export-card-width: min(1160px, calc(100vw - 56px));
-  --asri-export-cover-width: min(1360px, calc(100vw - 56px));
+  --asri-export-cover-height: clamp(260px, 24vw, 360px);
+  --asri-export-cover-gap: clamp(32px, 4vw, 56px);
+  --asri-export-card-width: min(1080px, calc(100vw - 72px));
+  --asri-export-cover-width: 100vw;
+  overflow-x: hidden;
+}
+
+html {
+  max-width: 100%;
   overflow-x: hidden;
 }
 
@@ -1141,7 +1146,7 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr {
   max-width: var(--asri-export-card-width) !important;
   width: var(--asri-export-card-width) !important;
   margin: calc(var(--asri-export-cover-height) + var(--asri-export-cover-gap)) auto 72px !important;
-  padding: 0 clamp(28px, 5vw, 72px) 84px !important;
+  padding: 0 clamp(24px, 4vw, 56px) 72px !important;
   overflow: visible;
   background:
     radial-gradient(circle at 88% 2%, rgba(35, 140, 140, 0.08), transparent 22rem),
@@ -1170,10 +1175,10 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr > div.p:first-child:has(span.img i
   width: var(--asri-export-cover-width) !important;
   max-width: none !important;
   height: var(--asri-export-cover-height) !important;
-  min-height: 360px !important;
-  max-height: 520px !important;
+  min-height: 260px !important;
+  max-height: 360px !important;
   margin: 0 !important;
-  padding: clamp(12px, 1.5vw, 22px) !important;
+  padding: 0 !important;
   box-sizing: border-box !important;
   overflow: hidden;
   background:
@@ -1181,8 +1186,8 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr > div.p:first-child:has(span.img i
     radial-gradient(circle at 18% 24%, rgba(225, 138, 54, 0.12), transparent 28rem),
     radial-gradient(circle at 78% 28%, rgba(35, 140, 140, 0.16), transparent 30rem),
     #eef6f3 !important;
-  border-radius: 20px !important;
-  box-shadow: 0 22px 72px rgba(35, 51, 58, 0.1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 body > #preview.protyle-wysiwyg > .p:first-child:has(img) .protyle-action,
@@ -1280,7 +1285,7 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr > [data-subtype="h1"] {
   width: var(--asri-export-card-width) !important;
   max-width: 100% !important;
   margin: 0 auto clamp(28px, 4vw, 44px) !important;
-  padding: clamp(42px, 5vw, 64px) 0 0 !important;
+  padding: clamp(30px, 4vw, 48px) 0 0 !important;
   text-align: center !important;
 }
 
@@ -1328,10 +1333,10 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr > :not(.protyle-attr) {
 
 @media (max-width: 860px) {
   body {
-    --asri-export-cover-height: 220px;
-    --asri-export-cover-gap: 36px;
+    --asri-export-cover-height: clamp(180px, 42vw, 240px);
+    --asri-export-cover-gap: 28px;
     --asri-export-card-width: calc(100vw - 24px);
-    --asri-export-cover-width: calc(100vw - 24px);
+    --asri-export-cover-width: 100vw;
   }
 
   body > #preview.protyle-wysiwyg,
@@ -1339,8 +1344,8 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr > :not(.protyle-attr) {
     margin-top: calc(var(--asri-export-cover-height) + var(--asri-export-cover-gap)) !important;
     padding-left: 18px !important;
     padding-right: 18px !important;
-    padding-bottom: 56px !important;
-    border-radius: 18px !important;
+    padding-bottom: 48px !important;
+    border-radius: 16px !important;
   }
 
   html body > #preview.protyle-wysiwyg.protyle-wysiwyg--attr::after,
@@ -1355,6 +1360,6 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr > :not(.protyle-attr) {
     height: var(--asri-export-cover-height) !important;
     min-height: var(--asri-export-cover-height) !important;
     max-height: var(--asri-export-cover-height) !important;
-    border-radius: 18px !important;
+    border-radius: 0 !important;
   }
 }
