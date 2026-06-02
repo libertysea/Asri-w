@@ -586,3 +586,165 @@ body > article > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(im
     font-size: clamp(2.15rem, 10vw, 3.4rem) !important;
   }
 }
+
+/* Asri export correction: real SiYuan HTML nodes */
+body > #preview.protyle-wysiwyg,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr {
+  display: block !important;
+  box-sizing: border-box;
+  max-width: min(1160px, calc(100vw - 56px)) !important;
+  margin: 18px auto 56px !important;
+  padding: clamp(28px, 4vw, 48px) clamp(32px, 5vw, 64px) 76px !important;
+  overflow: hidden;
+  color: var(--asri-export-body-ink);
+  background:
+    radial-gradient(circle at 86% 4%, rgba(35, 140, 140, 0.13), transparent 22rem),
+    radial-gradient(circle at 18% 8rem, rgba(225, 138, 54, 0.11), transparent 22rem),
+    linear-gradient(180deg, #fffdf7 0, #fffdf8 24rem, #fbfcfa 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(35, 51, 58, 0.12);
+}
+
+body > #preview.protyle-wysiwyg > .p:first-child:has(img),
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .p:first-child:has(img) {
+  position: relative;
+  display: block !important;
+  width: min(100%, 860px) !important;
+  max-width: 860px !important;
+  height: clamp(210px, 29vw, 340px) !important;
+  min-height: 210px !important;
+  max-height: 340px !important;
+  margin: 0 auto clamp(28px, 4vw, 46px) !important;
+  padding: 0 !important;
+  overflow: hidden;
+  background: #fffaf0;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  box-shadow:
+    0 28px 70px rgba(33, 72, 80, 0.16),
+    0 0 0 10px rgba(255, 255, 255, 0.48);
+  line-height: 0 !important;
+}
+
+body > #preview.protyle-wysiwyg > .p:first-child:has(img)::before,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .p:first-child:has(img)::before {
+  content: "";
+  position: absolute;
+  inset: -26px;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(225, 138, 54, 0.24), transparent 48%),
+    radial-gradient(circle at 78% 72%, rgba(35, 140, 140, 0.25), transparent 56%);
+  filter: blur(28px);
+  opacity: 0.78;
+}
+
+body > #preview.protyle-wysiwyg > .p:first-child:has(img) .img,
+body > #preview.protyle-wysiwyg > .p:first-child:has(img) .img > span,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .p:first-child:has(img) .img,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .p:first-child:has(img) .img > span {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+body > #preview.protyle-wysiwyg > .p:first-child:has(img) img,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .p:first-child:has(img) img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  filter: saturate(1.02) contrast(1.02) brightness(1.01) !important;
+  border-radius: inherit !important;
+}
+
+body > #preview.protyle-wysiwyg > .h1:first-of-type,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h1:first-of-type,
+body > #preview.protyle-wysiwyg > [data-subtype="h1"]:first-of-type,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > [data-subtype="h1"]:first-of-type {
+  display: block !important;
+  width: 100% !important;
+  max-width: 920px !important;
+  margin: 0 auto clamp(28px, 4vw, 44px) !important;
+  padding: 0 !important;
+  color: var(--asri-export-ink) !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-size: clamp(2.35rem, 4.8vw, 4.9rem) !important;
+  font-weight: 780 !important;
+  line-height: 1.08 !important;
+  letter-spacing: 0 !important;
+  text-align: center !important;
+  text-wrap: balance;
+}
+
+body > #preview.protyle-wysiwyg > .h1:first-of-type > div:first-child,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h1:first-of-type > div:first-child,
+body > #preview.protyle-wysiwyg > [data-subtype="h1"]:first-of-type > div:first-child,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > [data-subtype="h1"]:first-of-type > div:first-child {
+  text-align: center !important;
+}
+
+body > #preview.protyle-wysiwyg > .h2,
+body > #preview.protyle-wysiwyg > .h3,
+body > #preview.protyle-wysiwyg > .h4,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h2,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h3,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h4,
+body > #preview.protyle-wysiwyg > [data-subtype="h2"],
+body > #preview.protyle-wysiwyg > [data-subtype="h3"],
+body > #preview.protyle-wysiwyg > [data-subtype="h4"],
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > [data-subtype="h2"],
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > [data-subtype="h3"],
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > [data-subtype="h4"] {
+  display: block !important;
+  width: auto !important;
+  max-width: 920px !important;
+  margin: clamp(28px, 4vw, 48px) auto 14px !important;
+  padding: 0 !important;
+  color: var(--asri-export-body-ink) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  text-align: left !important;
+}
+
+body > #preview.protyle-wysiwyg > .h2 > div:first-child,
+body > #preview.protyle-wysiwyg > .h3 > div:first-child,
+body > #preview.protyle-wysiwyg > .h4 > div:first-child,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h2 > div:first-child,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h3 > div:first-child,
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h4 > div:first-child {
+  text-align: left !important;
+}
+
+body > #preview.protyle-wysiwyg > :not(.h1):not(.h2):not(.h3):not(.h4):not(.protyle-attr):not(:first-child),
+body > .protyle-wysiwyg.protyle-wysiwyg--attr > :not(.h1):not(.h2):not(.h3):not(.h4):not(.protyle-attr):not(:first-child) {
+  max-width: 920px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: left;
+}
+
+@media (max-width: 860px) {
+  body > #preview.protyle-wysiwyg,
+  body > .protyle-wysiwyg.protyle-wysiwyg--attr {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 22px 18px 56px !important;
+    border-radius: 0;
+  }
+
+  body > #preview.protyle-wysiwyg > .p:first-child:has(img),
+  body > .protyle-wysiwyg.protyle-wysiwyg--attr > .p:first-child:has(img) {
+    height: 204px !important;
+    min-height: 204px !important;
+    max-height: 204px !important;
+    margin-bottom: 28px !important;
+  }
+}
