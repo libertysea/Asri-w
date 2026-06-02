@@ -1128,7 +1128,7 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr > .h4 {
 
 /* Asri export final card split: cover outside article card */
 body {
-  --asri-export-cover-height: clamp(240px, 22vw, 320px);
+  --asri-export-cover-height: clamp(320px, 30vw, 430px);
   --asri-export-cover-gap: clamp(36px, 4vw, 60px);
   --asri-export-card-width: min(1080px, calc(100vw - 72px));
   --asri-export-cover-width: 100vw;
@@ -1175,8 +1175,8 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr > div.p:first-child:has(span.img i
   width: var(--asri-export-cover-width) !important;
   max-width: none !important;
   height: var(--asri-export-cover-height) !important;
-  min-height: 260px !important;
-  max-height: 360px !important;
+  min-height: 320px !important;
+  max-height: 430px !important;
   margin: 0 !important;
   padding: 0 !important;
   box-sizing: border-box !important;
@@ -1206,7 +1206,7 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr > .p:first-child:has(img)::before 
   inset: 0;
   z-index: 2;
   background:
-    linear-gradient(180deg, rgba(255, 253, 248, 0.02), rgba(255, 253, 248, 0.06) 52%, rgba(255, 253, 248, 0.54) 100%),
+    linear-gradient(180deg, rgba(255, 253, 248, 0.01), rgba(255, 253, 248, 0.05) 48%, rgba(255, 253, 248, 0.64) 100%),
     linear-gradient(90deg, rgba(35, 140, 140, 0.08), rgba(225, 138, 54, 0.06));
   mix-blend-mode: normal;
   pointer-events: none;
@@ -1220,9 +1220,9 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr > .p:first-child:has(img)::after {
   right: -4%;
   bottom: -36px;
   z-index: 3;
-  height: 96px;
-  background: rgba(255, 253, 248, 0.74);
-  filter: blur(14px);
+  height: 124px;
+  background: rgba(255, 253, 248, 0.78);
+  filter: blur(18px);
   pointer-events: none;
 }
 
@@ -1270,7 +1270,7 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr > .p:first-child:has(img) img {
   max-height: 100% !important;
   max-width: none !important;
   object-fit: cover !important;
-  object-position: center 42% !important;
+  object-position: center 32% !important;
 }
 
 body > #preview.protyle-wysiwyg > .h1,
@@ -1333,8 +1333,8 @@ body > .protyle-wysiwyg.protyle-wysiwyg--attr > :not(.protyle-attr) {
 
 @media (max-width: 860px) {
   body {
-    --asri-export-cover-height: clamp(170px, 38vw, 220px);
-    --asri-export-cover-gap: 30px;
+    --asri-export-cover-height: clamp(220px, 52vw, 300px);
+    --asri-export-cover-gap: 32px;
     --asri-export-card-width: calc(100vw - 24px);
     --asri-export-cover-width: 100vw;
   }
