@@ -179,7 +179,7 @@ body.asri-mode-dark .b3-typography {
   }
 }
 
-/* Asri export hero rescue: cleaner blog article layout */
+/* Asri export layout correction: nested SiYuan HTML structure */
 @keyframes asri-export-wave-drift {
   0% {
     transform: translate3d(-1.5%, 0, 0) skewX(-3deg);
@@ -193,85 +193,160 @@ body.asri-mode-dark .b3-typography {
 }
 
 body {
-  --asri-export-bg: #eef2f7;
-  --asri-export-hero: #19154a;
-  --asri-export-hero-2: #282064;
-  --asri-export-paper: #fbfcff;
-  --asri-export-ink: #f8fafc;
-  --asri-export-body-ink: #25313a;
-  --asri-export-muted: rgba(248, 250, 252, 0.68);
-  --asri-export-accent: #3478f6;
-  --asri-export-line: rgba(31, 41, 55, 0.1);
+  --asri-export-bg: #f3f6f4;
+  --asri-export-hero: #eaf3ef;
+  --asri-export-hero-2: #f7efe4;
+  --asri-export-paper: #fffdf8;
+  --asri-export-ink: #1e3440;
+  --asri-export-body-ink: #28343b;
+  --asri-export-muted: rgba(40, 52, 59, 0.66);
+  --asri-export-accent: #238c8c;
+  --asri-export-accent-2: #e18a36;
+  --asri-export-line: rgba(35, 140, 140, 0.15);
   background:
-    radial-gradient(circle at 82% 6%, rgba(52, 120, 246, 0.14), transparent 24rem),
-    linear-gradient(180deg, #eef2f7 0, #f8fafc 100%);
+    radial-gradient(circle at 82% 0, rgba(35, 140, 140, 0.12), transparent 28rem),
+    radial-gradient(circle at 18% 16rem, rgba(225, 138, 54, 0.1), transparent 24rem),
+    linear-gradient(180deg, var(--asri-export-bg), #fbfcfa 52rem, #f7faf8);
 }
 
 body > .b3-typography,
-body > .protyle-wysiwyg,
 body > #preview,
 body > #content,
 body > main,
 body > article,
 body > div:not([class]) {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 440px) !important;
-  grid-template-rows: minmax(300px, auto) auto !important;
-  align-items: center !important;
-  column-gap: clamp(40px, 6vw, 92px) !important;
-  row-gap: 0 !important;
+  display: block !important;
   max-width: min(1240px, calc(100vw - 56px)) !important;
-  min-height: 0 !important;
-  margin: 12px auto 56px !important;
-  padding: clamp(48px, 6vw, 78px) clamp(48px, 6vw, 84px) 72px !important;
+  margin: 18px auto 56px !important;
+  padding: 0 !important;
   overflow: hidden;
   color: var(--asri-export-body-ink);
-  background:
-    linear-gradient(180deg, transparent 0 350px, var(--asri-export-paper) 350px 100%),
-    linear-gradient(118deg, var(--asri-export-hero), var(--asri-export-hero-2) 58%, #2e3778);
-  border: 1px solid rgba(255, 255, 255, 0.74);
+  background: var(--asri-export-paper) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 18px;
-  box-shadow: 0 24px 80px rgba(35, 43, 58, 0.14);
-  isolation: isolate;
+  box-shadow: 0 24px 80px rgba(35, 51, 58, 0.12);
 }
 
 body > .b3-typography::before,
-body > .protyle-wysiwyg::before,
 body > #preview::before,
 body > #content::before,
 body > main::before,
 body > article::before,
-body > div:not([class])::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 350px;
-  z-index: -2;
-  background:
-    radial-gradient(circle at 79% 28%, rgba(67, 98, 190, 0.58), transparent 18rem),
-    radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.08), transparent 18rem);
-  filter: blur(8px);
-}
-
+body > div:not([class])::before,
 body > .b3-typography::after,
-body > .protyle-wysiwyg::after,
 body > #preview::after,
 body > #content::after,
 body > main::after,
 body > article::after,
 body > div:not([class])::after {
-  content: "";
-  position: absolute;
-  left: -4%;
-  right: -4%;
-  top: 298px;
-  height: 92px;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(251, 252, 255, 0.72), var(--asri-export-paper));
-  clip-path: polygon(0 52%, 14% 46%, 29% 39%, 44% 43%, 58% 52%, 73% 44%, 88% 48%, 100% 56%, 100% 100%, 0 100%);
-  animation: asri-export-wave-drift 12s ease-in-out infinite;
+  content: none !important;
 }
 
+body > .protyle-wysiwyg,
+body > .b3-typography > .protyle-wysiwyg,
+body > .b3-typography > div.protyle-wysiwyg,
+body > .b3-typography > div:not([class]),
+body > #preview > .protyle-wysiwyg,
+body > #content > .protyle-wysiwyg,
+body > main > .protyle-wysiwyg,
+body > article > .protyle-wysiwyg {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 460px) !important;
+  grid-template-rows: minmax(310px, auto) auto !important;
+  align-items: center !important;
+  column-gap: clamp(36px, 6vw, 88px) !important;
+  row-gap: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: clamp(46px, 6vw, 76px) clamp(48px, 6vw, 84px) 72px !important;
+  color: var(--asri-export-body-ink);
+  background:
+    linear-gradient(180deg, transparent 0 342px, var(--asri-export-paper) 342px 100%),
+    radial-gradient(circle at 82% 32%, rgba(35, 140, 140, 0.2), transparent 18rem),
+    radial-gradient(circle at 72% 12%, rgba(225, 138, 54, 0.18), transparent 18rem),
+    linear-gradient(118deg, var(--asri-export-hero), var(--asri-export-hero-2));
+  isolation: isolate;
+}
+
+body > .b3-typography:has(> h1:first-of-type):has(> :first-child img),
+body > .b3-typography:has(> h1:first-of-type):has(> p:first-of-type img),
+body > .b3-typography:has(> h1:first-of-type):has(> figure:first-of-type img),
+body > #preview:has(> h1:first-of-type):has(> :first-child img),
+body > #preview:has(> h1:first-of-type):has(> p:first-of-type img),
+body > #preview:has(> h1:first-of-type):has(> figure:first-of-type img),
+body > #content:has(> h1:first-of-type):has(> :first-child img),
+body > #content:has(> h1:first-of-type):has(> p:first-of-type img),
+body > #content:has(> h1:first-of-type):has(> figure:first-of-type img),
+body > main:has(> h1:first-of-type):has(> :first-child img),
+body > main:has(> h1:first-of-type):has(> p:first-of-type img),
+body > main:has(> h1:first-of-type):has(> figure:first-of-type img),
+body > article:has(> h1:first-of-type):has(> :first-child img),
+body > article:has(> h1:first-of-type):has(> p:first-of-type img),
+body > article:has(> h1:first-of-type):has(> figure:first-of-type img) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 460px) !important;
+  grid-template-rows: minmax(310px, auto) auto !important;
+  align-items: center !important;
+  column-gap: clamp(36px, 6vw, 88px) !important;
+  row-gap: 0 !important;
+  padding: clamp(46px, 6vw, 76px) clamp(48px, 6vw, 84px) 72px !important;
+  background:
+    linear-gradient(180deg, transparent 0 342px, var(--asri-export-paper) 342px 100%),
+    radial-gradient(circle at 82% 32%, rgba(35, 140, 140, 0.2), transparent 18rem),
+    radial-gradient(circle at 72% 12%, rgba(225, 138, 54, 0.18), transparent 18rem),
+    linear-gradient(118deg, var(--asri-export-hero), var(--asri-export-hero-2)) !important;
+}
+
+body > .protyle-wysiwyg::after,
+body > .b3-typography > .protyle-wysiwyg::after,
+body > .b3-typography > div.protyle-wysiwyg::after,
+body > .b3-typography > div:not([class])::after,
+body > #preview > .protyle-wysiwyg::after,
+body > #content > .protyle-wysiwyg::after,
+body > main > .protyle-wysiwyg::after,
+body > article > .protyle-wysiwyg::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 292px;
+  height: 92px;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.68), var(--asri-export-paper));
+  clip-path: polygon(0 50%, 14% 45%, 28% 38%, 43% 42%, 57% 51%, 72% 44%, 88% 48%, 100% 56%, 100% 100%, 0 100%);
+  animation: asri-export-wave-drift 14s ease-in-out infinite;
+}
+
+body > .b3-typography:has(> h1:first-of-type):has(> :first-child img)::after,
+body > .b3-typography:has(> h1:first-of-type):has(> p:first-of-type img)::after,
+body > .b3-typography:has(> h1:first-of-type):has(> figure:first-of-type img)::after,
+body > #preview:has(> h1:first-of-type):has(> :first-child img)::after,
+body > #preview:has(> h1:first-of-type):has(> p:first-of-type img)::after,
+body > #preview:has(> h1:first-of-type):has(> figure:first-of-type img)::after,
+body > #content:has(> h1:first-of-type):has(> :first-child img)::after,
+body > #content:has(> h1:first-of-type):has(> p:first-of-type img)::after,
+body > #content:has(> h1:first-of-type):has(> figure:first-of-type img)::after,
+body > main:has(> h1:first-of-type):has(> :first-child img)::after,
+body > main:has(> h1:first-of-type):has(> p:first-of-type img)::after,
+body > main:has(> h1:first-of-type):has(> figure:first-of-type img)::after,
+body > article:has(> h1:first-of-type):has(> :first-child img)::after,
+body > article:has(> h1:first-of-type):has(> p:first-of-type img)::after,
+body > article:has(> h1:first-of-type):has(> figure:first-of-type img)::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 292px;
+  height: 92px;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.68), var(--asri-export-paper));
+  clip-path: polygon(0 50%, 14% 45%, 28% 38%, 43% 42%, 57% 51%, 72% 44%, 88% 48%, 100% 56%, 100% 100%, 0 100%);
+  animation: asri-export-wave-drift 14s ease-in-out infinite;
+}
+
+body > .b3-typography .protyle-title,
+body > .b3-typography .protyle-title__input,
 body > .b3-typography h1:first-of-type,
 body > .protyle-wysiwyg h1:first-of-type,
 body > #preview h1:first-of-type,
@@ -283,21 +358,48 @@ body > div:not([class]) h1:first-of-type {
   grid-row: 1 !important;
   justify-self: start !important;
   align-self: center !important;
-  max-width: 15ch !important;
+  max-width: 16ch !important;
   margin: 0 !important;
   color: var(--asri-export-ink) !important;
-  font-size: clamp(2.6rem, 4.6vw, 4.8rem) !important;
+  font-size: clamp(2.45rem, 4.3vw, 4.45rem) !important;
   font-weight: 780 !important;
   line-height: 1.08 !important;
   letter-spacing: 0 !important;
   text-align: left !important;
   text-wrap: balance;
-  text-shadow: 0 14px 42px rgba(0, 0, 0, 0.28);
+  text-shadow: none !important;
 }
 
-body > .b3-typography > :first-child:has(img),
-body > .b3-typography > p:first-of-type:has(img),
-body > .b3-typography > figure:first-of-type:has(img),
+body > .b3-typography > h1:first-of-type,
+body > #preview > h1:first-of-type,
+body > #content > h1:first-of-type,
+body > main > h1:first-of-type,
+body > article > h1:first-of-type {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-self: start !important;
+  align-self: center !important;
+}
+
+body > .b3-typography > .protyle-title {
+  display: block !important;
+  max-width: 920px !important;
+  margin: 0 auto !important;
+  text-align: left !important;
+}
+
+body > .b3-typography > .protyle-wysiwyg > h1:first-of-type,
+body > .b3-typography > div:not([class]) > h1:first-of-type,
+body > .protyle-wysiwyg > h1:first-of-type {
+  margin-top: 0 !important;
+}
+
+body > .b3-typography .protyle-wysiwyg > :first-child:has(img),
+body > .b3-typography .protyle-wysiwyg > p:first-of-type:has(img),
+body > .b3-typography .protyle-wysiwyg > figure:first-of-type:has(img),
+body > .b3-typography > div:not([class]) > :first-child:has(img),
+body > .b3-typography > div:not([class]) > p:first-of-type:has(img),
+body > .b3-typography > div:not([class]) > figure:first-of-type:has(img),
 body > .protyle-wysiwyg > :first-child:has(img),
 body > .protyle-wysiwyg > p:first-of-type:has(img),
 body > .protyle-wysiwyg > figure:first-of-type:has(img),
@@ -312,63 +414,75 @@ body > main > p:first-of-type:has(img),
 body > main > figure:first-of-type:has(img),
 body > article > :first-child:has(img),
 body > article > p:first-of-type:has(img),
-body > article > figure:first-of-type:has(img),
-body > div:not([class]) > :first-child:has(img),
-body > div:not([class]) > p:first-of-type:has(img),
-body > div:not([class]) > figure:first-of-type:has(img) {
+body > article > figure:first-of-type:has(img) {
   position: relative;
   grid-column: 2 !important;
   grid-row: 1 !important;
   justify-self: end !important;
   align-self: center !important;
-  width: min(100%, 430px) !important;
-  max-width: 430px !important;
-  height: 242px !important;
-  min-height: 242px !important;
-  max-height: 242px !important;
+  width: min(100%, 460px) !important;
+  max-width: 460px !important;
+  height: 258px !important;
+  min-height: 258px !important;
+  max-height: 258px !important;
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.74);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.14);
+  background: #fffaf0;
   box-shadow:
-    0 26px 72px rgba(5, 8, 28, 0.34),
-    0 0 0 8px rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(14px) saturate(1.18);
-  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+    0 24px 64px rgba(33, 72, 80, 0.18),
+    0 0 0 8px rgba(255, 255, 255, 0.34);
   line-height: 0 !important;
 }
 
-body > .b3-typography > :first-child:has(img)::before,
-body > .b3-typography > p:first-of-type:has(img)::before,
-body > .b3-typography > figure:first-of-type:has(img)::before,
-body > .protyle-wysiwyg > :first-child:has(img)::before,
-body > .protyle-wysiwyg > p:first-of-type:has(img)::before,
-body > .protyle-wysiwyg > figure:first-of-type:has(img)::before,
-body > #preview > :first-child:has(img)::before,
-body > #preview > p:first-of-type:has(img)::before,
-body > #preview > figure:first-of-type:has(img)::before,
-body > #content > :first-child:has(img)::before,
-body > #content > p:first-of-type:has(img)::before,
-body > #content > figure:first-of-type:has(img)::before,
-body > main > :first-child:has(img)::before,
-body > main > p:first-of-type:has(img)::before,
-body > main > figure:first-of-type:has(img)::before,
-body > article > :first-child:has(img)::before,
-body > article > p:first-of-type:has(img)::before,
-body > article > figure:first-of-type:has(img)::before,
-body > div:not([class]) > :first-child:has(img)::before,
-body > div:not([class]) > p:first-of-type:has(img)::before,
-body > div:not([class]) > figure:first-of-type:has(img)::before {
-  inset: -16px !important;
-  opacity: 0.36 !important;
-  filter: blur(22px) !important;
+body > .b3-typography > :first-child:has(img),
+body > .b3-typography > p:first-of-type:has(img),
+body > .b3-typography > figure:first-of-type:has(img),
+body > #preview > :first-child:has(img),
+body > #preview > p:first-of-type:has(img),
+body > #preview > figure:first-of-type:has(img),
+body > #content > :first-child:has(img),
+body > #content > p:first-of-type:has(img),
+body > #content > figure:first-of-type:has(img),
+body > main > :first-child:has(img),
+body > main > p:first-of-type:has(img),
+body > main > figure:first-of-type:has(img),
+body > article > :first-child:has(img),
+body > article > p:first-of-type:has(img),
+body > article > figure:first-of-type:has(img) {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
 }
 
-body > .b3-typography > :first-child:has(img) img,
-body > .b3-typography > p:first-of-type:has(img) img,
-body > .b3-typography > figure:first-of-type:has(img) img,
+body > .b3-typography .protyle-wysiwyg > :first-child:has(img)::before,
+body > .b3-typography .protyle-wysiwyg > p:first-of-type:has(img)::before,
+body > .b3-typography .protyle-wysiwyg > figure:first-of-type:has(img)::before,
+body > .b3-typography > div:not([class]) > :first-child:has(img)::before,
+body > .b3-typography > div:not([class]) > p:first-of-type:has(img)::before,
+body > .b3-typography > div:not([class]) > figure:first-of-type:has(img)::before,
+body > .protyle-wysiwyg > :first-child:has(img)::before,
+body > .protyle-wysiwyg > p:first-of-type:has(img)::before,
+body > .protyle-wysiwyg > figure:first-of-type:has(img)::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 24% 18%, rgba(225, 138, 54, 0.24), transparent 46%),
+    radial-gradient(circle at 76% 70%, rgba(35, 140, 140, 0.28), transparent 52%);
+  filter: blur(24px);
+  opacity: 0.72;
+}
+
+body > .b3-typography .protyle-wysiwyg > :first-child:has(img) img,
+body > .b3-typography .protyle-wysiwyg > p:first-of-type:has(img) img,
+body > .b3-typography .protyle-wysiwyg > figure:first-of-type:has(img) img,
+body > .b3-typography > div:not([class]) > :first-child:has(img) img,
+body > .b3-typography > div:not([class]) > p:first-of-type:has(img) img,
+body > .b3-typography > div:not([class]) > figure:first-of-type:has(img) img,
 body > .protyle-wysiwyg > :first-child:has(img) img,
 body > .protyle-wysiwyg > p:first-of-type:has(img) img,
 body > .protyle-wysiwyg > figure:first-of-type:has(img) img,
@@ -383,30 +497,15 @@ body > main > p:first-of-type:has(img) img,
 body > main > figure:first-of-type:has(img) img,
 body > article > :first-child:has(img) img,
 body > article > p:first-of-type:has(img) img,
-body > article > figure:first-of-type:has(img) img,
-body > div:not([class]) > :first-child:has(img) img,
-body > div:not([class]) > p:first-of-type:has(img) img,
-body > div:not([class]) > figure:first-of-type:has(img) img {
+body > article > figure:first-of-type:has(img) img {
   display: block !important;
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
   object-fit: cover !important;
   object-position: center !important;
-  filter: saturate(0.98) contrast(1.02) brightness(0.98) !important;
-}
-
-body > .b3-typography > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(img)):not(figure:first-of-type:has(img)),
-body > .protyle-wysiwyg > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(img)):not(figure:first-of-type:has(img)),
-body > #preview > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(img)):not(figure:first-of-type:has(img)),
-body > #content > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(img)):not(figure:first-of-type:has(img)),
-body > main > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(img)):not(figure:first-of-type:has(img)),
-body > article > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(img)):not(figure:first-of-type:has(img)),
-body > div:not([class]) > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(img)):not(figure:first-of-type:has(img)) {
-  grid-column: 1 / -1 !important;
-  max-width: 920px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  filter: saturate(1.02) contrast(1.02) brightness(1.01) !important;
+  border-radius: inherit !important;
 }
 
 body > .b3-typography h2,
@@ -430,28 +529,51 @@ body > article h4,
 body > div:not([class]) h2,
 body > div:not([class]) h3,
 body > div:not([class]) h4 {
+  display: block !important;
+  width: auto !important;
+  max-width: 920px !important;
+  margin: clamp(28px, 4vw, 48px) auto 14px !important;
+  padding: 0 !important;
   color: var(--asri-export-body-ink) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   text-align: left !important;
 }
 
+body > .b3-typography > .protyle-wysiwyg > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(img)):not(figure:first-of-type:has(img)),
+body > .b3-typography > div:not([class]) > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(img)):not(figure:first-of-type:has(img)),
+body > .protyle-wysiwyg > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(img)):not(figure:first-of-type:has(img)),
+body > #preview > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(img)):not(figure:first-of-type:has(img)),
+body > #content > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(img)):not(figure:first-of-type:has(img)),
+body > main > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(img)):not(figure:first-of-type:has(img)),
+body > article > *:not(h1):not(:first-child:has(img)):not(p:first-of-type:has(img)):not(figure:first-of-type:has(img)) {
+  grid-column: 1 / -1 !important;
+  max-width: 920px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: left;
+}
+
 @media (max-width: 860px) {
-  body > .b3-typography,
   body > .protyle-wysiwyg,
-  body > #preview,
-  body > #content,
-  body > main,
-  body > article,
-  body > div:not([class]) {
+  body > .b3-typography > .protyle-wysiwyg,
+  body > .b3-typography > div.protyle-wysiwyg,
+  body > .b3-typography > div:not([class]),
+  body > #preview > .protyle-wysiwyg,
+  body > #content > .protyle-wysiwyg,
+  body > main > .protyle-wysiwyg,
+  body > article > .protyle-wysiwyg {
     display: block !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 26px 18px 58px !important;
-    border-radius: 0;
+    padding: 28px 18px 58px !important;
     background:
-      linear-gradient(180deg, transparent 0 470px, var(--asri-export-paper) 470px 100%),
-      linear-gradient(118deg, var(--asri-export-hero), var(--asri-export-hero-2) 58%, #2e3778);
+      linear-gradient(180deg, transparent 0 500px, var(--asri-export-paper) 500px 100%),
+      radial-gradient(circle at 72% 18%, rgba(35, 140, 140, 0.18), transparent 18rem),
+      linear-gradient(118deg, var(--asri-export-hero), var(--asri-export-hero-2));
   }
 
+  body > .b3-typography .protyle-title,
+  body > .b3-typography .protyle-title__input,
   body > .b3-typography h1:first-of-type,
   body > .protyle-wysiwyg h1:first-of-type,
   body > #preview h1:first-of-type,
@@ -461,45 +583,6 @@ body > div:not([class]) h4 {
   body > div:not([class]) h1:first-of-type {
     max-width: 100% !important;
     margin: 0 0 22px !important;
-    font-size: clamp(2.2rem, 10vw, 3.4rem) !important;
-  }
-
-  body > .b3-typography > :first-child:has(img),
-  body > .b3-typography > p:first-of-type:has(img),
-  body > .b3-typography > figure:first-of-type:has(img),
-  body > .protyle-wysiwyg > :first-child:has(img),
-  body > .protyle-wysiwyg > p:first-of-type:has(img),
-  body > .protyle-wysiwyg > figure:first-of-type:has(img),
-  body > #preview > :first-child:has(img),
-  body > #preview > p:first-of-type:has(img),
-  body > #preview > figure:first-of-type:has(img),
-  body > #content > :first-child:has(img),
-  body > #content > p:first-of-type:has(img),
-  body > #content > figure:first-of-type:has(img),
-  body > main > :first-child:has(img),
-  body > main > p:first-of-type:has(img),
-  body > main > figure:first-of-type:has(img),
-  body > article > :first-child:has(img),
-  body > article > p:first-of-type:has(img),
-  body > article > figure:first-of-type:has(img),
-  body > div:not([class]) > :first-child:has(img),
-  body > div:not([class]) > p:first-of-type:has(img),
-  body > div:not([class]) > figure:first-of-type:has(img) {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 204px !important;
-    min-height: 204px !important;
-    max-height: 204px !important;
-    margin: 0 0 44px !important;
-  }
-
-  body > .b3-typography::after,
-  body > .protyle-wysiwyg::after,
-  body > #preview::after,
-  body > #content::after,
-  body > main::after,
-  body > article::after,
-  body > div:not([class])::after {
-    top: 420px !important;
+    font-size: clamp(2.15rem, 10vw, 3.4rem) !important;
   }
 }
