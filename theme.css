@@ -2421,7 +2421,12 @@ body {
 }
 
 :is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr) > :is(.h1, div.h1[data-type="NodeHeading"], [data-subtype="h1"])[icon]::before {
-  content: "U+" attr(icon) !important;
+  content: none !important;
+  display: none !important;
+}
+
+:is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr) > :is(.h1, div.h1[data-type="NodeHeading"], [data-subtype="h1"])[icon="1f9c1"]::before {
+  content: "🧁" !important;
   display: grid !important;
   place-items: center !important;
   position: absolute !important;
@@ -2658,5 +2663,176 @@ body {
     box-shadow:
       inset 6px 0 0 var(--asri-callout-accent),
       0 0 0 .5px inset var(--callout-border-color, var(--b3-border-color-trans)) !important;
+  }
+}
+
+/* Asri callout polish: one source for editor/export parity and custom icon placement */
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) {
+  --asri-callout-accent: var(--b3-callout-note);
+  --callout-text-color: var(--b3-callout-note-text);
+  --callout-border-color: var(--b3-callout-note-border);
+  --callout-background-color: var(--b3-callout-note-background);
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  color: var(--callout-text-color, var(--b3-theme-on-surface)) !important;
+  background-color: var(--callout-background-color, var(--b3-theme-surface)) !important;
+  box-shadow:
+    inset 7px 0 0 color-mix(in srgb, var(--asri-callout-accent) 92%, var(--b3-theme-on-background)),
+    inset 0 0 0 .5px var(--callout-border-color, var(--b3-border-color-trans)) !important;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-subtype="note" i], [data-callout="note" i], .callout-note) {
+  --asri-callout-accent: var(--b3-callout-note);
+  --callout-text-color: var(--b3-callout-note-text);
+  --callout-border-color: var(--b3-callout-note-border);
+  --callout-background-color: var(--b3-callout-note-background);
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-subtype="tip" i], [data-callout="tip" i], .callout-tip) {
+  --asri-callout-accent: var(--b3-callout-tip);
+  --callout-text-color: var(--b3-callout-tip-text);
+  --callout-border-color: var(--b3-callout-tip-border);
+  --callout-background-color: var(--b3-callout-tip-background);
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-subtype="warning" i], [data-callout="warning" i], .callout-warning) {
+  --asri-callout-accent: var(--b3-callout-warning);
+  --callout-text-color: var(--b3-callout-warning-text);
+  --callout-border-color: var(--b3-callout-warning-border);
+  --callout-background-color: var(--b3-callout-warning-background);
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-subtype="important" i], [data-callout="important" i], .callout-important) {
+  --asri-callout-accent: var(--b3-callout-important);
+  --callout-text-color: var(--b3-callout-important-text);
+  --callout-border-color: var(--b3-callout-important-border);
+  --callout-background-color: var(--b3-callout-important-background);
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-subtype="caution" i], [data-callout="caution" i], .callout-caution) {
+  --asri-callout-accent: var(--b3-callout-caution);
+  --callout-text-color: var(--b3-callout-caution-text);
+  --callout-border-color: var(--b3-callout-caution-border);
+  --callout-background-color: var(--b3-callout-caution-background);
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"])::before,
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"])::after {
+  content: none !important;
+  display: none !important;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) :is(.callout-icon, [data-callout-icon], [class*="callout__icon"], [class*="callout-icon"]),
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > svg:first-child,
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > :first-child > svg:first-child,
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > :first-child > :is(.callout-icon, [data-callout-icon], [class*="callout__icon"], [class*="callout-icon"]) {
+  display: grid !important;
+  place-items: center !important;
+  position: absolute !important;
+  top: auto !important;
+  right: 14px !important;
+  bottom: 12px !important;
+  left: auto !important;
+  z-index: 0 !important;
+  width: clamp(42px, 5.6vw, 64px) !important;
+  height: clamp(42px, 5.6vw, 64px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: color-mix(in srgb, var(--asri-callout-accent) 58%, transparent) !important;
+  opacity: 0.52 !important;
+  transform: rotate(-7deg) !important;
+  pointer-events: none !important;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) :is(.callout-icon, [data-callout-icon], [class*="callout__icon"], [class*="callout-icon"]) :is(svg, img),
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > :is(svg, img):first-child,
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > :first-child > :is(svg, img):first-child {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) :is(.callout-icon, [data-callout-icon], [class*="callout__icon"], [class*="callout-icon"]) :is(svg, path, rect, circle, ellipse, polygon, polyline, line),
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > svg:first-child :is(path, rect, circle, ellipse, polygon, polyline, line),
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > :first-child > svg:first-child :is(path, rect, circle, ellipse, polygon, polyline, line) {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > .callout-info {
+  position: static !important;
+  color: inherit !important;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > .callout-info > .callout-title {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > .callout-info > .callout-icon {
+  display: grid !important;
+  place-items: center !important;
+  position: absolute !important;
+  top: auto !important;
+  right: 18px !important;
+  bottom: 14px !important;
+  left: auto !important;
+  z-index: 0 !important;
+  width: 1em !important;
+  height: 1em !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: color-mix(in srgb, var(--asri-callout-accent) 72%, transparent) !important;
+  opacity: 0.46 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  transform: rotate(calc(var(--lnf, 1) * -10deg)) !important;
+  font-size: clamp(54px, 7vw, 86px) !important;
+  line-height: 1 !important;
+  pointer-events: none !important;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > .callout-info > .callout-icon :is(svg, img) {
+  width: 1em !important;
+  height: 1em !important;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > .callout-info > .callout-icon :is(svg, path, rect, circle, ellipse, polygon, polyline, line) {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > :not(:is(.callout-icon, [data-callout-icon], [class*="callout__icon"], [class*="callout-icon"], svg:first-child)):not(:has(> :is(.callout-icon, [data-callout-icon], [class*="callout__icon"], [class*="callout-icon"], svg:first-child))) {
+  position: relative;
+  z-index: 1;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"])[data-callout-icon]:not(:has(.callout-icon, [class*="callout__icon"], [class*="callout-icon"], > svg:first-child, > :first-child > svg:first-child))::after {
+  content: attr(data-callout-icon) !important;
+  display: grid !important;
+  place-items: center !important;
+  position: absolute !important;
+  right: 14px !important;
+  bottom: 12px !important;
+  z-index: 0 !important;
+  width: clamp(42px, 5.6vw, 64px) !important;
+  height: clamp(42px, 5.6vw, 64px) !important;
+  color: color-mix(in srgb, var(--asri-callout-accent) 58%, transparent) !important;
+  opacity: 0.52 !important;
+  transform: rotate(-7deg) !important;
+  pointer-events: none !important;
+  font-size: clamp(34px, 5vw, 56px) !important;
+  line-height: 1 !important;
+}
+
+:is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr, .b3-typography) :is(.p, p, figure):has(img) :is(.protyle-action__title, .protyle-action, span.img > span:not(:has(img))) {
+  display: none !important;
+}
+
+@supports not (color: color-mix(in srgb, red, white)) {
+  :is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) {
+    box-shadow:
+      inset 7px 0 0 var(--asri-callout-accent),
+      inset 0 0 0 .5px var(--callout-border-color, var(--b3-border-color-trans)) !important;
   }
 }
