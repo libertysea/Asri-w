@@ -2528,3 +2528,104 @@ body {
     font-size: 36px !important;
   }
 }
+
+/* Asri UI review v21: sticker-style exported heading icon */
+:is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr) > :is(.h1, div.h1[data-type="NodeHeading"], [data-subtype="h1"])[icon]::before {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: inherit !important;
+  text-shadow:
+    0 0 0 #fff,
+    0 2px 0 #fff,
+    2px 0 0 #fff,
+    0 -2px 0 #fff,
+    -2px 0 0 #fff,
+    2px 2px 0 #fff,
+    -2px 2px 0 #fff,
+    2px -2px 0 #fff,
+    -2px -2px 0 #fff,
+    0 10px 22px color-mix(in srgb, var(--asri-wave-tint) 22%, transparent) !important;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 12px 22px color-mix(in srgb, var(--asri-wave-tint) 18%, transparent)) !important;
+}
+
+:is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr) > :is(.h1, div.h1[data-type="NodeHeading"], [data-subtype="h1"])[icon="1f9c1"]::before {
+  font-size: 52px !important;
+}
+
+@media (max-width: 860px) {
+  :is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr) > :is(.h1, div.h1[data-type="NodeHeading"], [data-subtype="h1"])[icon]::before {
+    width: 58px !important;
+    height: 58px !important;
+  }
+
+  :is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr) > :is(.h1, div.h1[data-type="NodeHeading"], [data-subtype="h1"])[icon="1f9c1"]::before {
+    font-size: 40px !important;
+  }
+}
+
+/* Asri UI review v26: shared callout accent for editor and export */
+:is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]),
+body > #preview.protyle-wysiwyg > .callout {
+  --asri-callout-accent: var(--b3-callout-note);
+  --callout-text-color: var(--b3-callout-note-text);
+  --callout-border-color: var(--b3-callout-note-border);
+  --callout-background-color: var(--b3-callout-note-background);
+  color: var(--callout-text-color, var(--b3-theme-on-surface)) !important;
+  background-color: var(--callout-background-color, var(--b3-theme-surface)) !important;
+  box-shadow:
+    inset 6px 0 0 color-mix(in srgb, var(--asri-callout-accent) 88%, var(--b3-theme-on-background)),
+    0 0 0 .5px inset var(--callout-border-color, var(--b3-border-color-trans)) !important;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"])::before,
+body > #preview.protyle-wysiwyg > .callout::before {
+  display: none !important;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-subtype="note" i], [data-callout="note" i], .callout-note) {
+  --asri-callout-accent: var(--b3-callout-note);
+  --callout-text-color: var(--b3-callout-note-text);
+  --callout-border-color: var(--b3-callout-note-border);
+  --callout-background-color: var(--b3-callout-note-background);
+}
+
+:is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-subtype="tip" i], [data-callout="tip" i], .callout-tip) {
+  --asri-callout-accent: var(--b3-callout-tip);
+  --callout-text-color: var(--b3-callout-tip-text);
+  --callout-border-color: var(--b3-callout-tip-border);
+  --callout-background-color: var(--b3-callout-tip-background);
+}
+
+:is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-subtype="warning" i], [data-callout="warning" i], .callout-warning) {
+  --asri-callout-accent: var(--b3-callout-warning);
+  --callout-text-color: var(--b3-callout-warning-text);
+  --callout-border-color: var(--b3-callout-warning-border);
+  --callout-background-color: var(--b3-callout-warning-background);
+}
+
+:is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-subtype="important" i], [data-callout="important" i], .callout-important) {
+  --asri-callout-accent: var(--b3-callout-important);
+  --callout-text-color: var(--b3-callout-important-text);
+  --callout-border-color: var(--b3-callout-important-border);
+  --callout-background-color: var(--b3-callout-important-background);
+}
+
+:is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-subtype="caution" i], [data-callout="caution" i], .callout-caution) {
+  --asri-callout-accent: var(--b3-callout-caution);
+  --callout-text-color: var(--b3-callout-caution-text);
+  --callout-border-color: var(--b3-callout-caution-border);
+  --callout-background-color: var(--b3-callout-caution-background);
+}
+
+@supports not (color: color-mix(in srgb, red, white)) {
+  :is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]),
+  body > #preview.protyle-wysiwyg > .callout {
+    box-shadow:
+      inset 6px 0 0 var(--asri-callout-accent),
+      0 0 0 .5px inset var(--callout-border-color, var(--b3-border-color-trans)) !important;
+  }
+}
