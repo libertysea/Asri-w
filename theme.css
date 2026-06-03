@@ -2574,6 +2574,10 @@ body > #preview.protyle-wysiwyg > .callout {
   --callout-text-color: var(--b3-callout-note-text);
   --callout-border-color: var(--b3-callout-note-border);
   --callout-background-color: var(--b3-callout-note-background);
+  --asri-callout-mark: "i";
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
   color: var(--callout-text-color, var(--b3-theme-on-surface)) !important;
   background-color: var(--callout-background-color, var(--b3-theme-surface)) !important;
   box-shadow:
@@ -2586,11 +2590,40 @@ body > #preview.protyle-wysiwyg > .callout::before {
   display: none !important;
 }
 
+:is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"])::after,
+body > #preview.protyle-wysiwyg > .callout::after {
+  content: var(--asri-callout-mark) !important;
+  position: absolute !important;
+  right: 14px !important;
+  bottom: -8px !important;
+  z-index: 0;
+  color: color-mix(in srgb, var(--asri-callout-accent) 34%, transparent) !important;
+  font-family: var(--b3-font-family), system-ui, sans-serif !important;
+  font-size: clamp(44px, 7vw, 72px) !important;
+  font-weight: 780 !important;
+  line-height: 1 !important;
+  opacity: 0.28 !important;
+  transform: rotate(-8deg) !important;
+  pointer-events: none !important;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > *,
+body > #preview.protyle-wysiwyg > .callout > * {
+  position: relative;
+  z-index: 1;
+}
+
+:is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) :is(.callout-icon, [data-callout-icon], svg:first-child),
+body > #preview.protyle-wysiwyg > .callout :is(.callout-icon, [data-callout-icon], svg:first-child) {
+  color: var(--asri-callout-accent) !important;
+}
+
 :is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-subtype="note" i], [data-callout="note" i], .callout-note) {
   --asri-callout-accent: var(--b3-callout-note);
   --callout-text-color: var(--b3-callout-note-text);
   --callout-border-color: var(--b3-callout-note-border);
   --callout-background-color: var(--b3-callout-note-background);
+  --asri-callout-mark: "i";
 }
 
 :is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-subtype="tip" i], [data-callout="tip" i], .callout-tip) {
@@ -2598,6 +2631,7 @@ body > #preview.protyle-wysiwyg > .callout::before {
   --callout-text-color: var(--b3-callout-tip-text);
   --callout-border-color: var(--b3-callout-tip-border);
   --callout-background-color: var(--b3-callout-tip-background);
+  --asri-callout-mark: "✓";
 }
 
 :is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-subtype="warning" i], [data-callout="warning" i], .callout-warning) {
@@ -2605,6 +2639,7 @@ body > #preview.protyle-wysiwyg > .callout::before {
   --callout-text-color: var(--b3-callout-warning-text);
   --callout-border-color: var(--b3-callout-warning-border);
   --callout-background-color: var(--b3-callout-warning-background);
+  --asri-callout-mark: "!";
 }
 
 :is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-subtype="important" i], [data-callout="important" i], .callout-important) {
@@ -2612,6 +2647,7 @@ body > #preview.protyle-wysiwyg > .callout::before {
   --callout-text-color: var(--b3-callout-important-text);
   --callout-border-color: var(--b3-callout-important-border);
   --callout-background-color: var(--b3-callout-important-background);
+  --asri-callout-mark: "★";
 }
 
 :is(.protyle-wysiwyg, .b3-typography, body > #preview) .callout:is([data-subtype="caution" i], [data-callout="caution" i], .callout-caution) {
@@ -2619,6 +2655,7 @@ body > #preview.protyle-wysiwyg > .callout::before {
   --callout-text-color: var(--b3-callout-caution-text);
   --callout-border-color: var(--b3-callout-caution-border);
   --callout-background-color: var(--b3-callout-caution-background);
+  --asri-callout-mark: "!";
 }
 
 @supports not (color: color-mix(in srgb, red, white)) {
