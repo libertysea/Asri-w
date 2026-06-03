@@ -1792,37 +1792,6 @@ body {
   line-height: 1 !important;
 }
 
-:is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr) > :is(.h1, div.h1[data-type="NodeHeading"], [data-subtype="h1"])[tags]::after {
-  content: attr(tags) !important;
-  display: block !important;
-  position: absolute !important;
-  top: calc((var(--asri-hero-wave-height) + 39px) * -1) !important;
-  left: clamp(88px, calc(4vw + 72px), 126px) !important;
-  right: clamp(18px, 4vw, 48px) !important;
-  z-index: 12 !important;
-  width: fit-content !important;
-  max-width: calc(100% - 160px) !important;
-  min-height: 28px !important;
-  padding: 4px 14px !important;
-  overflow: hidden !important;
-  color: color-mix(in srgb, var(--asri-wave-tint) 56%, #202733) !important;
-  background: rgba(255, 255, 255, 0.72) !important;
-  border: 1px solid color-mix(in srgb, var(--asri-wave-tint) 18%, rgba(255, 255, 255, 0.72)) !important;
-  border-radius: 999px !important;
-  box-shadow:
-    0 10px 24px color-mix(in srgb, var(--asri-wave-tint) 12%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.86) !important;
-  backdrop-filter: blur(10px) saturate(1.12) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(1.12) !important;
-  font-size: 13px !important;
-  font-weight: 650 !important;
-  line-height: 1.45 !important;
-  text-align: left !important;
-  white-space: nowrap !important;
-  text-overflow: ellipsis !important;
-  pointer-events: none !important;
-}
-
 @media (max-width: 860px) {
   :is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr) > :is(.h1, div.h1[data-type="NodeHeading"], [data-subtype="h1"])[icon]::before {
     top: calc((var(--asri-hero-wave-height) + 58px) * -1) !important;
@@ -1835,12 +1804,6 @@ body {
     font-size: 28px !important;
   }
 
-  :is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr) > :is(.h1, div.h1[data-type="NodeHeading"], [data-subtype="h1"])[tags]::after {
-    top: calc((var(--asri-hero-wave-height) + 28px) * -1) !important;
-    left: 74px !important;
-    max-width: calc(100% - 96px) !important;
-    font-size: 12px !important;
-  }
 }
 
 :is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr) > .p:first-child:has(img) {
@@ -1901,37 +1864,6 @@ body {
   font-weight: 400 !important;
 }
 
-:is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr) > :is(.h1, div.h1[data-type="NodeHeading"], [data-subtype="h1"])[tags]::after {
-  content: attr(tags) !important;
-  display: block !important;
-  position: absolute !important;
-  top: calc(var(--asri-hero-wave-height) * -0.24) !important;
-  left: clamp(86px, calc(4vw + 70px), 124px) !important;
-  right: clamp(16px, 4vw, 48px) !important;
-  z-index: 8 !important;
-  width: fit-content !important;
-  max-width: min(560px, calc(100% - 154px)) !important;
-  min-height: 28px !important;
-  padding: 5px 15px !important;
-  overflow: hidden !important;
-  color: color-mix(in srgb, var(--asri-wave-tint) 58%, #202733) !important;
-  background: rgba(255, 255, 255, 0.76) !important;
-  border: 1px solid color-mix(in srgb, var(--asri-wave-tint) 18%, rgba(255, 255, 255, 0.76)) !important;
-  border-radius: 999px !important;
-  box-shadow:
-    0 12px 28px color-mix(in srgb, var(--asri-wave-tint) 13%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
-  backdrop-filter: blur(12px) saturate(1.12) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(1.12) !important;
-  font-size: 13px !important;
-  font-weight: 680 !important;
-  line-height: 1.35 !important;
-  text-align: left !important;
-  white-space: nowrap !important;
-  text-overflow: ellipsis !important;
-  pointer-events: none !important;
-}
-
 @media (max-width: 860px) {
   :is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr) > :is(.h1, div.h1[data-type="NodeHeading"], [data-subtype="h1"])[icon]::before {
     top: calc(var(--asri-hero-wave-height) * -0.64) !important;
@@ -1945,12 +1877,6 @@ body {
     font-size: 27px !important;
   }
 
-  :is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr) > :is(.h1, div.h1[data-type="NodeHeading"], [data-subtype="h1"])[tags]::after {
-    top: calc(var(--asri-hero-wave-height) * -0.2) !important;
-    left: 72px !important;
-    max-width: calc(100% - 94px) !important;
-    font-size: 12px !important;
-  }
 }
 
 :is(body > #preview.protyle-wysiwyg, body > .protyle-wysiwyg.protyle-wysiwyg--attr) > :is(.h1, div.h1[data-type="NodeHeading"], [data-subtype="h1"])[icon="1f9c1"]::before {
@@ -2085,8 +2011,8 @@ body {
   height: clamp(42px, 5.6vw, 64px) !important;
   margin: 0 !important;
   padding: 0 !important;
-  color: color-mix(in srgb, var(--asri-callout-accent) 70%, transparent) !important;
-  opacity: 0.58 !important;
+  color: color-mix(in srgb, var(--asri-callout-accent) 56%, transparent) !important;
+  opacity: 0.46 !important;
   transform: rotate(-7deg) !important;
   pointer-events: none !important;
 }
@@ -2113,6 +2039,7 @@ body {
 :is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > .callout-info > .callout-title {
   position: relative !important;
   z-index: 1 !important;
+  font-weight: 780 !important;
 }
 
 :is(.protyle-wysiwyg, .b3-typography, #preview, body > #preview, body > .protyle-wysiwyg.protyle-wysiwyg--attr) :is(.callout, [data-type="NodeCallout"]):is([data-type="NodeCallout"], [data-subtype], [data-callout], [class*="callout-"]) > .callout-info > .callout-icon {
@@ -2128,8 +2055,8 @@ body {
   height: 1em !important;
   margin: 0 !important;
   padding: 0 !important;
-  color: color-mix(in srgb, var(--asri-callout-accent) 84%, transparent) !important;
-  opacity: 0.56 !important;
+  color: color-mix(in srgb, var(--asri-callout-accent) 66%, transparent) !important;
+  opacity: 0.44 !important;
   filter: none !important;
   mix-blend-mode: normal !important;
   transform: rotate(calc(var(--lnf, 1) * -10deg)) !important;
@@ -2163,8 +2090,8 @@ body {
   z-index: 0 !important;
   width: clamp(42px, 5.6vw, 64px) !important;
   height: clamp(42px, 5.6vw, 64px) !important;
-  color: color-mix(in srgb, var(--asri-callout-accent) 70%, transparent) !important;
-  opacity: 0.58 !important;
+  color: color-mix(in srgb, var(--asri-callout-accent) 56%, transparent) !important;
+  opacity: 0.46 !important;
   transform: rotate(-7deg) !important;
   pointer-events: none !important;
   font-size: clamp(34px, 5vw, 56px) !important;
