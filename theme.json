@@ -1,16 +1,16 @@
 {
-  "name": "Asri",
-  "author": "mustakshif",
+  "name": "Asri-w",
+  "author": "mustakshif / Asri-w customization",
   "url": "https://github.com/mustakshif/Asri",
-  "version": "3.6.20",
+  "version": "3.6.20-w",
   "displayName": {
-    "default": "Asri",
-    "zh_CN": "Asri",
-    "en_US": "Asri"
+    "default": "Asri-w",
+    "zh_CN": "Asri-w",
+    "en_US": "Asri-w"
   },
   "description": {
-    "default": "Crafting a space where visual distractions disappear and your thinking takes center stage - immersive, focused, and intuitively guided.",
-    "zh_CN": "极富现代感的主题，以隐形设计构筑沉浸空间，为你带来专注、优雅、直觉驱动的笔记体验。"
+    "default": "A personal Asri customization for polished HTML export covers, title icons, and macOS-style code blocks.",
+    "zh_CN": "基于个人使用需求定制的 Asri 主题分支，优化 HTML 导出头图、标题图标与 macOS 风格代码块。"
   },
   "readme": {
     "default": "README.md",
@@ -30,6 +30,8 @@
   ],
   "keywords": [
     "Asri",
-    "Hadeeth"
+    "Asri-w",
+    "SiYuan",
+    "HTML export"
   ]
 }
